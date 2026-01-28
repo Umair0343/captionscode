@@ -1,0 +1,145 @@
+# TextGuidedSegNet Configuration
+# Kidney Histopathology Segmentation with Text-Guided Attention
+
+# =============================================================================
+# Data Configuration
+# =============================================================================
+data:
+  train_csv: "train_list.csv"
+  val_csv: "val_list.csv"
+  embeddings_path: "text_embeddings/embeddings/embedding_lookup.pt"
+
+  # Patch extraction
+  patch_size: 512
+  patches_per_image: 4
+  min_foreground_ratio: 0.01
+  background_sample_ratio: 0.05
+
+  # Data loading
+  num_workers: 4
+  pin_memory: true
+
+  # Stratified sampling
+  use_stratified_sampler: true
+  same_class_same_stain: 4
+  same_class_diff_stain: 4
+  diff_class_same_stain: 4
+  random_samples: 4
+
+# =============================================================================
+# Model Configuration
+# =============================================================================
+model:
+  backbone: "resnet50"
+  pretrained: true
+  freeze_encoder_bn: false
+  freeze_encoder_stages: 0
+
+  # Token dimensions
+  num_classes: 6
+  num_stains: 4
+  num_scales: 3
+  token_dim: 256
+  text_embed_dim: 512
+
+  # Token usage (disabled to reduce overfitting - text embeddings contain this info)
+  use_scale_tokens: false
+  use_stain_tokens: false
+
+  # Decoder
+  decoder_channels: [256, 128, 64, 32]
+  use_deep_supervision: true
+
+  # Regularization (increased to combat overfitting)
+  dropout: 0.2
+
+# =============================================================================
+# Training Configuration
+# =============================================================================
+training:
+  batch_size: 16
+  epochs: 100
+
+  # Optimizer
+  optimizer: "adamw"
+  learning_rate: 0.0001
+  weight_decay: 0.001  # Increased from 0.0001 to reduce overfitting
+
+  # Differential learning rates
+  encoder_lr_multiplier: 0.1
+  freeze_encoder_epochs: 5
+
+  # Scheduler
+  scheduler: "cosine_warmup"
+  warmup_epochs: 5
+  min_lr: 0.000001
+
+  # Mixed precision
+  use_amp: true
+
+  # Gradient clipping
+  grad_clip: 1.0
+
+  # Early stopping
+  patience: 15
+  min_delta: 0.001
+
+# =============================================================================
+# Loss Configuration
+# =============================================================================
+loss:
+  bce_weight: 0.5
+  dice_weight: 0.5
+
+  # Deep supervision weights [main, deep_1, deep_2, deep_3]
+  deep_supervision_weights: [1.0, 0.5, 0.3, 0.1]
+
+  # Auxiliary losses
+  token_loss_weight: 0.1
+  boundary_loss_weight: 0.0
+  use_focal: false
+
+# =============================================================================
+# Augmentation Configuration
+# =============================================================================
+augmentation:
+  use_stain_augmentation: true
+  use_elastic: true
+  use_cutout: true
+
+  # Geometric
+  rotation_limit: 45
+  scale_limit: 0.2
+  shift_limit: 0.1
+
+  # Color
+  brightness: 0.2
+  contrast: 0.2
+  saturation: 0.2
+  hue: 0.05
+
+# =============================================================================
+# Logging and Checkpointing
+# =============================================================================
+logging:
+  log_dir: "logs"
+  experiment_name: "text_guided_segnet"
+  log_interval: 10
+  save_interval: 5
+  save_best_only: true
+
+# =============================================================================
+# Evaluation Configuration
+# =============================================================================
+evaluation:
+  threshold: 0.5
+  compute_per_class: true
+  compute_per_stain: true
+
+# =============================================================================
+# Hardware Configuration
+# =============================================================================
+hardware:
+  device: "cuda"
+  seed: 42
+  deterministic: false

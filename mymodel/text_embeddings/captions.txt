@@ -1,0 +1,52 @@
+# Text Captions for Kidney Histopathology Segmentation
+# Format: CLASS|STAIN|CAPTION
+#
+# Classes:
+#   DT (0)   - Distal Tubular, 10x magnification
+#   PT (1)   - Proximal Tubular, 10x magnification
+#   CAP (2)  - Glomerular Unit, 5x magnification
+#   TUFT (3) - Glomerular Tuft, 5x magnification
+#   ART (4)  - Arteries, 10x magnification
+#   PTC (5)  - Peritubular Capillaries, 40x magnification
+#
+# Stains: HE, PAS, SIL (Silver), TRI (Trichrome)
+
+# =============================================================================
+# DT (Distal Tubular) - 10x magnification
+# =============================================================================
+DT|HE|Distal tubular segmentation in kidney tissue with Hematoxylin and Eosin staining at 10x magnification
+DT|PAS|Distal tubular segmentation in kidney tissue with Periodic acid-Schiff staining at 10x magnification
+DT|SIL|Distal tubular segmentation in kidney tissue with Silver staining at 10x magnification
+DT|TRI|Distal tubular segmentation in kidney tissue with Trichrome staining at 10x magnification
+
+# =============================================================================
+# PT (Proximal Tubular) - 10x magnification
+# =============================================================================
+PT|HE|Proximal tubular segmentation in kidney tissue with Hematoxylin and Eosin staining at 10x magnification
+PT|PAS|Proximal tubular segmentation in kidney tissue with Periodic acid-Schiff staining at 10x magnification
+PT|SIL|Proximal tubular segmentation in kidney tissue with Silver staining at 10x magnification
+PT|TRI|Proximal tubular segmentation in kidney tissue with Trichrome staining at 10x magnification
+
+# =============================================================================
+# CAP (Glomerular Unit) - 5x magnification
+# =============================================================================
+CAP|PAS|Glomerular unit segmentation in kidney tissue with Periodic acid-Schiff staining at 5x magnification
+CAP|SIL|Glomerular unit segmentation in kidney tissue with Silver staining at 5x magnification
+CAP|TRI|Glomerular unit segmentation in kidney tissue with Trichrome staining at 5x magnification
+
+# =============================================================================
+# TUFT (Glomerular Tuft) - 5x magnification
+# =============================================================================
+TUFT|PAS|Glomerular tuft segmentation in kidney tissue with Periodic acid-Schiff staining at 5x magnification
+TUFT|SIL|Glomerular tuft segmentation in kidney tissue with Silver staining at 5x magnification
+TUFT|TRI|Glomerular tuft segmentation in kidney tissue with Trichrome staining at 5x magnification
+
+# =============================================================================
+# ART (Arteries/Vessels) - 10x magnification
+# =============================================================================
+ART|PAS|Artery segmentation in kidney tissue with Periodic acid-Schiff staining at 10x magnification
+
+# =============================================================================
+# PTC (Peritubular Capillaries) - 40x magnification
+# =============================================================================
+PTC|PAS|Peritubular capillary segmentation in kidney tissue with Periodic acid-Schiff staining at 40x magnification
